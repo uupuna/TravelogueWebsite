@@ -1,28 +1,34 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PlaceCard } from './components/PlaceCard';
 import type {Place} from './types';
 
-const mockPlaces: Place[] = [
-  {
-    _id: '1',
-    title: 'Banff',
-    description: 'Rocky Mountains and turquoise lakes.',
-    location: 'Alberta, Canada',
-    images: [],
-  },
-  {
-    _id: '2',
-    title: 'Kyoto',
-    description: 'Temples and quiet streets.',
-    location: 'Kansai, Japan',
-    images: [],
-  }
-];
+
 
 export default function App() {
+  const [places, setPlaces] = useState<Place[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [query, setQuery] = useState('');
 
-  const filtered = mockPlaces.filter((place) =>
+  useEffect(() => {
+    async function loadPlaces() {
+      try {
+        const res = await fetch('/api/places');
+        if (!res.ok) {
+          throw new Error('Request failed: ${res.status}');
+        }
+        const data: Place[] = await res.json();
+        setPlaces(data);
+      } catch {
+        setError('Could not load places. Is the backend running?');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadPlaces();
+  }, []);
+  const filtered = places.filter((place) =>
     place.title.toLowerCase().includes(query.toLowerCase())
   );
   return (
@@ -33,7 +39,10 @@ export default function App() {
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search places..."
       />
-      {filtered.map((place) =>(
+      {loading && <p>Loading places...</p>}
+      {error && <p>{error}</p>}
+      {!loading && !error && filtered.length === 0 && <p>No places found.</p>}
+      {filtered.map((place) => (
         <PlaceCard key={place._id} place={place} />
       ))}
     </main>

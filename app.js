@@ -25,7 +25,8 @@ const MongoDBStore = require("connect-mongo")(session);
 
 
 //const dbUrl = process.env.DB_URL
-const dbUrl= 'mongodb://127.0.0.1:27017/been-there'
+// const dbUrl= 'mongodb://127.0.0.1:27017/been-there'
+const dbUrl = process.env.DB_URL || 'mongodb://127.0.0.1:27017/been-there'
 mongoose.connect(dbUrl, {
     useNewUrlParser: true,
     // useCreateIndex: true,
@@ -47,7 +48,7 @@ app.set('views',path.join(__dirname,'views'))
 
 app.use(express.urlencoded({extend:true}));
 // app.use(bodyParser.urlencoded({ extended: true }));
-// app.use(express.json());
+app.use(express.json());
 app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')))
 app.use(mongoSanitize({
@@ -143,6 +144,9 @@ app.use((req, res, next) => {
     next();
 })
 
+
+const apiPlacesRoutes = require('./routes/apiPlaces');
+app.use('/api/places', apiPlacesRoutes);
 app.use('/', userRoutes);
 app.use('/places', placesRoutes)
 app.use('/places/:id/reviews', reviewsRoutes)
