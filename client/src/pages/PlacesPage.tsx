@@ -35,6 +35,7 @@ export function PlacesPage() {
   return (
     <main>
       <h1>Travelogue</h1>
+      <Link to="/places/new">Add a place</Link>
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}

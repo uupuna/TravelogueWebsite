@@ -9,6 +9,45 @@ router.get('/', catchAsync(async (req, res) => {
     res.json(places);
 }));
 
+router.post('/', catchAsync(async (req, res) => {
+    const { title, location, description, imageUrl, longitude, latitude } = req.body || {};
+
+    if (typeof title !== 'string' || !title.trim() ||
+        typeof location !== 'string' || !location.trim() ||
+        typeof description !== 'string' || !description.trim()) {
+        return res.status(400).json({ error: 'Title, location and description are required.'});
+    }
+
+    if (imageUrl && (typeof imageUrl !== 'string' ||
+        !(imageUrl.startsWith('http://') || imageUrl.startsWith('https://')))) {
+        return res.status(400).json({ error: 'Image URL must start with http:// or https://.'});
+    }
+
+    let coordinates = [0, 0];
+    if (longitude !== undefined || latitude !== undefined) {
+        if (typeof longitude !== 'number' || typeof latitude !== 'number' ||
+            longitude < -180 || longitude > 180 ||
+            latitude < -90 || latitude > 90) {
+            return res.status(400).json({ error: 'Longitude and latitude must be valid numbers.' });
+        }
+        coordinates = [longitude, latitude];
+    }
+
+    const place = new Place({
+        title: title.trim(),
+        location: location.trim(),
+        description: description.trim(),
+        images: [{
+            url: imageUrl || 'https://picsum.photos/seed/travelogue/800/600',
+            filename: 'place-image'
+        }],
+        geometry: { type: 'Point', coordinates }
+    });
+
+    await place.save();
+    res.status(201).json(place);
+}))
+
 router.get('/:id', catchAsync(async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
         return res.status(404).json({ error: 'Place not found'});
