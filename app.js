@@ -147,6 +147,8 @@ app.use((req, res, next) => {
 
 const apiPlacesRoutes = require('./routes/apiPlaces');
 app.use('/api/places', apiPlacesRoutes);
+const apiAuthRoutes = require('./routes/apiAuth');
+app.use('/api/auth', apiAuthRoutes);
 app.use('/', userRoutes);
 app.use('/places', placesRoutes)
 app.use('/places/:id/reviews', reviewsRoutes)

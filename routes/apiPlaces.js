@@ -3,13 +3,14 @@ const router = express.Router();
 const Place = require('../models/place');
 const catchAsync = require('../utils/catchAsync');
 const mongoose = require('mongoose');
+const requireAuth = require('../middleware/requireAuth');
 
 router.get('/', catchAsync(async (req, res) => {
     const places = await Place.find({});
     res.json(places);
 }));
 
-router.post('/', catchAsync(async (req, res) => {
+router.post('/', requireAuth, catchAsync(async (req, res) => {
     const { title, location, description, imageUrl, longitude, latitude } = req.body || {};
 
     if (typeof title !== 'string' || !title.trim() ||
@@ -41,7 +42,8 @@ router.post('/', catchAsync(async (req, res) => {
             url: imageUrl || 'https://picsum.photos/seed/travelogue/800/600',
             filename: 'place-image'
         }],
-        geometry: { type: 'Point', coordinates }
+        geometry: { type: 'Point', coordinates },
+        author: req.user.id
     });
 
     await place.save();
