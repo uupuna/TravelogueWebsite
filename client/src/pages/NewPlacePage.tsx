@@ -19,7 +19,10 @@ export function NewPlacePage() {
         try {
             const res = await fetch('/api/places', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${localStorage.getItem('token')}`,
+                },
                 body: JSON.stringify({
                     title,
                     location,
@@ -42,6 +45,21 @@ export function NewPlacePage() {
         } finally {
             setSubmitting(false);
         }        
+    }
+
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      return (
+        <main>
+          <h1>Log in required</h1>
+          <p>You need to log in before adding a place.</p>
+          <p>
+            <Link to="/login">Log in</Link> or{' '}
+            <Link to="/register">Create account</Link>
+          </p>
+        </main>
+      );
     }
 
     return (
