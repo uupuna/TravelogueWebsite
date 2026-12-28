@@ -333,3 +333,8 @@ main form button {
   font-style: italic;
   color: #57493a;
 }
+
+main form input,
+main form textarea {
+  width: 100%;
+}

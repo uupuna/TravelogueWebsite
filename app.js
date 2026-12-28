@@ -1,7 +1,4 @@
-if (process.env.NODE_ENV !== "production") {
-    require('dotenv').config();
-}
-
+require('dotenv').config();
 
 const express = require('express');
 const path = require('path');
@@ -123,6 +120,9 @@ app.use(
                 "data:",
                 "https://res.cloudinary.com/dbagy7fhd/",
                 "https://images.unsplash.com",
+                "https://commons.wikimedia.org",
+                "https://upload.wikimedia.org",
+                "https://thumb.wikimedia.org",
             ],
             fontSrc: ["'self'", ...fontSrcUrls],
         },
@@ -149,6 +149,12 @@ const apiPlacesRoutes = require('./routes/apiPlaces');
 app.use('/api/places', apiPlacesRoutes);
 const apiAuthRoutes = require('./routes/apiAuth');
 app.use('/api/auth', apiAuthRoutes);
+if (process.env.NODE_ENV === 'production') {
+    app.use(express.static(path.join(__dirname, 'client/dist')));
+    app.get('*', (req, res) => {
+        res.sendFile(path.join(__dirname, 'client/dist/index.html'));
+    });
+}
 app.use('/', userRoutes);
 app.use('/places', placesRoutes)
 app.use('/places/:id/reviews', reviewsRoutes)
@@ -171,6 +177,7 @@ app.use((err, req, res, next) => {
 
 
 
-app.listen(3000,()=>{
-    console.log('Serving on port 3000')
-})
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+    console.log(`Serving on port ${port}`);
+});
