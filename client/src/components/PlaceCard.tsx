@@ -6,11 +6,13 @@ interface PlaceCardProps {
 
 export function PlaceCard({ place }: PlaceCardProps){
     return (
-        <article>
+        <article className="place-card">
             {place.images[0] && <img src={place.images[0].url} alt={place.title} />}
-            <h3>{place.title}</h3>
-            <p>{place.location}</p>
-            <p>{place.description}</p>
+            <div className="place-card-body">
+                <h3>{place.title}</h3>
+                <p className="place-location">{place.location}</p>
+                <p>{place.description}</p>
+            </div>
         </article>
     );
 }

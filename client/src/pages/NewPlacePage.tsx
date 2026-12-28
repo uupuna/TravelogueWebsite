@@ -51,7 +51,7 @@ export function NewPlacePage() {
 
     if (!token) {
       return (
-        <main>
+        <main className="page">
           <h1>Log in required</h1>
           <p>You need to log in before adding a place.</p>
           <p>
@@ -63,7 +63,7 @@ export function NewPlacePage() {
     }
 
     return (
-        <main>
+        <main className="page">
             <Link to="/">Back to places</Link>
             <h1>Add a place</h1>
 

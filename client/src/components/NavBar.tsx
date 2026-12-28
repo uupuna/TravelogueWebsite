@@ -11,9 +11,9 @@ export function NavBar() {
     }
 
     return (
-        <header>
-            <nav>
-                <Link to="/">Places</Link>{' '}
+        <header className="site-header">
+            <nav className="site-nav">
+                <Link to="/" className="brand">Places</Link>{' '}
                 {token ? (
                     <>
                         <Link to ="/places/new">Add a place</Link>{' '}

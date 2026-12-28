@@ -35,7 +35,7 @@ export function LoginPage() {
     }
 
     return (
-        <main>
+        <main className="page auth-page">
           <h1>Log in</h1>
           <form onSubmit={handleSubmit}>
             <label>

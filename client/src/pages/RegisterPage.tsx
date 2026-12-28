@@ -36,7 +36,7 @@ export function RegisterPage() {
   }
 
   return (
-    <main>
+    <main className="page auth-page">
       <h1>Create account</h1>
       <form onSubmit={handleSubmit}>
         <label>

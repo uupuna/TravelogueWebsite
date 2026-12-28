@@ -33,10 +33,9 @@ export function PlacesPage() {
     place.title.toLowerCase().includes(query.toLowerCase())
   );
   return (
-    <main>
+    <main className="page">
       <h1>Travelogue</h1>
-      <Link to="/places/new">Add a place</Link>
-      <input
+      <input className="search-input"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search places..."
@@ -44,11 +43,13 @@ export function PlacesPage() {
       {loading && <p>Loading places...</p>}
       {error && <p>{error}</p>}
       {!loading && !error && filtered.length === 0 && <p>No places found.</p>}
-      {filtered.map((place) => (
-        <Link key={place._id} to={`/places/${place._id}`}>
-            <PlaceCard place={place} />
-        </Link> 
-      ))}
+      <div className="place-grid">
+        {filtered.map((place) => (
+            <Link key={place._id} to={`/places/${place._id}`} className="place-card-link">
+                <PlaceCard place={place} />
+            </Link> 
+        ))}
+      </div>
     </main>
   );
 }
