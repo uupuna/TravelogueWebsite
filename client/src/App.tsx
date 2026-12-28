@@ -28,6 +28,9 @@ export default function App() {
           }
         />
       </Routes>
+      <footer className="site-footer">
+        Travelogue — places worth remembering.
+      </footer>
     </>
   );
 }
