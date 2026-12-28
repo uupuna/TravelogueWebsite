@@ -9,4 +9,5 @@ export interface Place {
     description: string;
     location: string;
     images: PlaceImage[];
+    author?: string;
 }

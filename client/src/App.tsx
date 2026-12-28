@@ -5,6 +5,7 @@ import { NewPlacePage } from './pages/NewPlacePage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { NavBar } from './components/NavBar';
+import { EditPlacePage } from './pages/EditPlacePage';
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<PlacesPage />} />
         <Route path="/places/:id" element={<PlaceDetailPage />} />
+        <Route path="/places/:id/edit" element={<EditPlacePage />} />
         <Route path="/places/new" element={<NewPlacePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
